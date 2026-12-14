@@ -34,13 +34,30 @@ export default function ChatInterface({
   const [newMessage, setNewMessage] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const listRef = useRef<HTMLDivElement>(null)
+  const stickToBottom = useRef(true)
+  const [showNewMessages, setShowNewMessages] = useState(false)
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+    stickToBottom.current = true
+    setShowNewMessages(false)
+  }
+
+  const onScroll = () => {
+    const list = listRef.current
+    if (!list) return
+    const distance = list.scrollHeight - list.scrollTop - list.clientHeight
+    stickToBottom.current = distance < 48
+    if (stickToBottom.current) setShowNewMessages(false)
   }
 
   useEffect(() => {
-    scrollToBottom()
+    if (stickToBottom.current) {
+      scrollToBottom()
+    } else {
+      setShowNewMessages(true)
+    }
   }, [messages])
 
   const handleSendMessage = async (e: React.FormEvent) => {
@@ -86,7 +103,12 @@ export default function ChatInterface({
       </div>
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto p-6 space-y-4" style={{ height: 'calc(100% - 140px)' }}>
+      <div
+        ref={listRef}
+        onScroll={onScroll}
+        className="flex-1 overflow-y-auto p-6 space-y-4"
+        style={{ height: 'calc(100% - 140px)' }}
+      >
         {messages.length === 0 ? (
           <div className="text-center text-gray-500 py-8">
             <p>No messages yet. Start the conversation!</p>
@@ -119,6 +141,18 @@ export default function ChatInterface({
         )}
         <div ref={messagesEndRef} />
       </div>
+
+      {showNewMessages && (
+        <div className="px-6 pb-2">
+          <button
+            type="button"
+            onClick={scrollToBottom}
+            className="w-full text-sm text-blue-700 bg-blue-50 border border-blue-100 rounded-lg py-1"
+          >
+            New messages
+          </button>
+        </div>
+      )}
 
       {/* Message Input */}
       <div className="bg-gray-50 px-6 py-4 border-t">
