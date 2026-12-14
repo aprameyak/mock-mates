@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 interface User {
@@ -68,6 +68,24 @@ export default function SwipeInterface({ potentialMatches, currentUserId, isLoad
       setIsAnimating(false)
     }, 300)
   }
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target as HTMLElement | null
+      const tag = target?.tagName
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || target?.isContentEditable) return
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault()
+        void handleSwipe('pass')
+      }
+      if (event.key === 'ArrowRight') {
+        event.preventDefault()
+        void handleSwipe('like')
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  })
 
   if (isLoading) {
     return (
@@ -214,6 +232,7 @@ export default function SwipeInterface({ potentialMatches, currentUserId, isLoad
       <div className="text-center mt-4 text-sm text-gray-500">
         {currentIndex + 1} of {potentialMatches.length}
       </div>
+      <p className="text-center mt-2 text-xs text-gray-400">Left arrow passes, right arrow likes.</p>
     </div>
   )
 }
