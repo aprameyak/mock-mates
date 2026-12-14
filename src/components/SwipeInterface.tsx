@@ -113,7 +113,7 @@ export default function SwipeInterface({ potentialMatches, currentUserId, isLoad
     )
   }
 
-  if (currentIndex >= potentialMatches.length) {
+  if (potentialMatches.length === 0 || currentIndex >= potentialMatches.length) {
     return (
       <div className="text-center py-16">
         <h2 className="text-2xl font-bold text-gray-900 mb-4">
