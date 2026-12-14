@@ -49,10 +49,13 @@ NEXTAUTH_URL="http://localhost:3000"
 
 ```bash
 npm install
+npx prisma generate
 npx prisma migrate dev
 npx prisma db seed   # optional: loads sample users, profiles, a match and a message
 npm run dev
 ```
+
+If migrations are not needed and the schema should be pushed directly, use `npx prisma db push` after `npx prisma generate`.
 
 ### Database & API Overview
 
