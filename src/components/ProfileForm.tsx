@@ -45,6 +45,9 @@ export default function ProfileForm({ user, profile }: ProfileFormProps) {
 
   const validate = () => {
     const nextErrors: Record<string, string> = {}
+    if (!formData.name.trim()) {
+      nextErrors.name = 'Please enter your name'
+    }
     if (!formData.experience.trim()) {
       nextErrors.experience = 'Please select your experience level'
     }
@@ -132,6 +135,7 @@ export default function ProfileForm({ user, profile }: ProfileFormProps) {
           className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
           required
         />
+        {fieldError('name')}
       </div>
 
       <div>
