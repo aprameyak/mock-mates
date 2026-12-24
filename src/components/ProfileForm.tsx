@@ -60,6 +60,12 @@ export default function ProfileForm({ user, profile }: ProfileFormProps) {
     if (formData.bio.length > MAX_BIO_LENGTH) {
       nextErrors.bio = `Bio must be ${MAX_BIO_LENGTH} characters or fewer`
     }
+    if (formData.linkedinUrl && !/^https?:\/\/([\w-]+\.)?linkedin\.com\//i.test(formData.linkedinUrl)) {
+      nextErrors.linkedinUrl = 'Please enter a linkedin.com URL'
+    }
+    if (formData.githubUrl && !/^https?:\/\/(www\.)?github\.com\//i.test(formData.githubUrl)) {
+      nextErrors.githubUrl = 'Please enter a github.com URL'
+    }
     setErrors(nextErrors)
     return Object.keys(nextErrors).length === 0
   }
@@ -309,6 +315,7 @@ export default function ProfileForm({ user, profile }: ProfileFormProps) {
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="https://linkedin.com/in/yourprofile"
           />
+          {fieldError('linkedinUrl')}
         </div>
 
         <div>
@@ -324,6 +331,7 @@ export default function ProfileForm({ user, profile }: ProfileFormProps) {
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
             placeholder="https://github.com/yourusername"
           />
+          {fieldError('githubUrl')}
         </div>
       </div>
 
