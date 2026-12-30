@@ -37,13 +37,14 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
-    "@opennextjs/cloudflare": "^1.20.17",
+    "@opennextjs/cloudflare": "^1.21.2",
     "tailwindcss": "^3.4.19",
     "wrangler": "^4.177.0"
   },
   "overrides": {
+    "terser@5.46.0": "5.51.4",
     "deepmerge-ts": "^8.0.0",
-    "minimatch@^9.0.0": "^11.0.1",
+    "minimatch@^9.0.0": "^11.0.31",
     "effect": "3.22.1"
   }
 }
