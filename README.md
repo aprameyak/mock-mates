@@ -17,7 +17,7 @@
 - Detailed profile creation with skills, experience level, industry, and timezone
 - Swipe-based discovery interface to like or pass on potential interview partners
 - Mutual matching system — conversations only unlock after both users like each other
-- Real-time chat between matched partners for scheduling mock interviews
+- Chat between matched partners for scheduling mock interviews
 - LinkedIn and GitHub profile linking on user profiles
 - Full Prisma ORM integration with PostgreSQL for type-safe database access
 
@@ -59,8 +59,8 @@ If migrations are not needed and the schema should be pushed directly, use `npx 
 
 ### Database & API Overview
 
-- **Prisma models**: `User`, `Profile`, `Swipe`, `Match`, `Message`
-- **API routes** live under `src/app/api/...` (e.g. `auth`, `profile`, `swipe`, `matches`, `messages`)
+- **Prisma models**: `User`, `Profile`, `Match`, `Message` (swipes are stored as `Match` rows, with `isMatched` set once both sides like)
+- **API routes** live under `src/app/api/...`: `auth`, `profile`, `swipe`, `messages`
 
 ### Seeding Mock Data
 
